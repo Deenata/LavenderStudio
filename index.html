@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavender Studio | Jasa Desain Branding</title>
+    <!-- Google Fonts - Poppins & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ========== STICKY NAVBAR ========== -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#home" class="logo">
+                <img src="assets/Logotoko.jpeg" alt="Lavender Studio" class="logo-image">
+                <span class="logo-text">Lavender Studio</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#shop" class="nav-link">Layanan</a>
+                <a href="#categories" class="nav-link">Paket</a>
+                <a href="#about" class="nav-link">Tentang</a>
+                <a href="#contact" class="nav-link">Kontak</a>
+                <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari layanan desain..." aria-label="Search">
+                    <button type="button" class="search-btn" aria-label="Search button">🔍</button>
+                </div>
+                <a href="https://wa.me/628118429103?text=Halo,%20saya%20ingin%20konsultasi%20jasa%20desain%20di%20Lavender%20Studio." target="_blank" rel="noopener" class="nav-icon-btn" aria-label="Chat WhatsApp">
+                    💬
+                </a>
+            </div>
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle fade-in">Jasa Desain Brand & Visual</p>
+            <h1 class="hero-title fade-in">Bangun Identitas <br><span class="highlight">Brand yang Berkesan</span></h1>
+            <p class="hero-desc fade-in">Kami membantu bisnis Anda tampil profesional melalui desain logo, kemasan, stiker, dan maskot dengan nuansa ungu estetik yang modern.</p>
+            <a href="#shop" class="btn btn-primary fade-in">Lihat Paket Desain</a>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- ========== PROMO BANNER dengan COUNTDOWN ========== -->
+    <section class="promo-banner">
+        <div class="promo-content">
+            <h2>Promo Paket Branding Lengkap</h2>
+            <p>Pesan sekarang dan wujudkan identitas visual yang konsisten untuk brand Anda.</p>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Hari</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Jam</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Menit</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SHOP / PRODUCT GRID ========== -->
+    <section class="shop-section" id="shop">
+        <span id="categories" class="anchor-offset"></span>
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Layanan Desain Populer</h2>
+                <p class="section-desc">Pilih paket desain yang sesuai kebutuhan brand Anda</p>
+            </div>
+            <!-- Filter Kategori -->
+            <div class="filter-tabs" id="filterTabs">
+                <button type="button" class="filter-btn active" data-category="all">Semua</button>
+                <button type="button" class="filter-btn" data-category="logo">Logo</button>
+                <button type="button" class="filter-btn" data-category="poster">Poster</button>
+                <button type="button" class="filter-btn" data-category="stiker">Stiker</button>
+            </div>
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Produk akan di-render oleh JavaScript -->
+            </div>
+            <div class="pricing-extra">
+                <h3>Rincian Harga Layanan</h3>
+                <p><strong>Jasa Logo:</strong> Rp10.000 - Rp300.000 (tergantung tingkat kerumitan dan profesionalisme).</p>
+                <p><strong>Jasa Poster/Flyer:</strong> Rp16.500 - Rp125.000 (tergantung ukuran dan detail).</p>
+                <p><strong>Jasa Stiker:</strong> Rp1.000 - Rp60.000 (untuk stiker custom label olshop).</p>
+                <h3 style="margin-top:16px;">Jasa Cetak (Desain + Cetak)</h3>
+                <p><strong>Cetak Poster:</strong> Rp2.000 - Rp5.000 per lembar A3/A4.</p>
+                <p><strong>Cetak Stiker:</strong> Rp3.900 - Rp15.500 per lembar A3, atau Rp98 per pcs untuk stiker label.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIAL CAROUSEL ========== -->
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="section-header light">
+                <h2 class="section-title">Cerita Klien Kami</h2>
+                <p class="section-desc">Pengalaman klien menggunakan jasa desain logo, poster, dan stiker di Lavender Studio</p>
+            </div>
+            <div class="testimonial-wrapper">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★ <span style="font-size:0.8rem;">(5/5)</span></div>
+                        <p class="testimonial-text">"Jasa logo di Lavender Studio bantu banget ngebangun identitas brand kuliner saya. Bentuknya simpel, modern, dan gampang diaplikasikan ke media sosial dan kemasan."</p>
+                        <div class="testimonial-author">
+                            <span class="author-avatar">A</span>
+                            <div>
+                                <strong>Rani P.</strong>
+                                <span>Jakarta</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★★ <span style="font-size:0.8rem;">(4.5/5)</span></div>
+                        <p class="testimonial-text">"Poster promo dan flyer event dibuat sangat rapi, warna hidup, dan layout-nya enak dibaca. Klien bilang materi promosi kami kelihatan jauh lebih profesional."</p>
+                        <div class="testimonial-author">
+                            <span class="author-avatar">B</span>
+                            <div>
+                                <strong>Budi Hartono</strong>
+                                <span>Bandung</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">★★★★☆ <span style="font-size:0.8rem;">(4/5)</span></div>
+                        <p class="testimonial-text">"Order stiker label olshop untuk produk frozen food. Hasil cetak tajam, warna konsisten dengan logo, dan file desainnya juga dikirim rapi untuk dipakai ulang."</p>
+                        <div class="testimonial-author">
+                            <span class="author-avatar">D</span>
+                            <div>
+                                <strong>Dian P.</strong>
+                                <span>Yogyakarta</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="carousel-btn prev" id="testimonialPrev" aria-label="Previous">‹</button>
+                <button type="button" class="carousel-btn next" id="testimonialNext" aria-label="Next">›</button>
+                <div class="carousel-dots" id="testimonialDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT (singkat) ========== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2 class="section-title">Tentang Lavender Studio</h2>
+                    <p>Kami adalah studio desain yang berfokus pada identitas visual brand: mulai dari pembuatan logo, kemasan, stiker, hingga maskot ilustrasi.</p>
+                    <p>Dengan pendekatan strategis dan gaya visual bernuansa ungu estetik, kami membantu bisnis tampil lebih profesional dan mudah dikenali.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">300+</span>
+                        <span class="stat-label">Brand Ditangani</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">800+</span>
+                        <span class="stat-label">Aset Desain</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Kepuasan Klien</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="logo">
+                        <img src="assets/Logotoko.jpeg" alt="Lavender Studio" class="logo-image">
+                        <span class="logo-text">Lavender Studio</span>
+                    </a>
+                    <p>Studio desain dengan fokus pada identitas visual brand yang elegan dan konsisten.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigasi</h4>
+                    <a href="#home">Home</a>
+                    <a href="#shop">Layanan</a>
+                    <a href="#categories">Paket</a>
+                    <a href="#about">Tentang</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Newsletter</h4>
+                    <p>Dapatkan insight desain & promo paket terbaru.</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Email Anda" required aria-label="Email">
+                        <button type="submit" class="btn btn-primary">Daftar</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lavender Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>

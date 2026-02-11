@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Lavender Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="checkout-page">
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Lavender Store</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">← Kembali ke Shop</a>
+                <a href="pesanan.html" class="nav-link">Pesanan Saya</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-main">
+        <section>
+            <div class="container">
+                <div class="checkout-header">
+                    <h1 class="checkout-title">Checkout Pesanan</h1>
+                    <p class="checkout-subtitle">
+                        Cek kembali pesanan Anda, isi data pembeli, lalu lanjutkan ke pembayaran QRIS.
+                    </p>
+                </div>
+
+                <div id="emptyCartMessage" class="checkout-empty" style="display:none;">
+                    <p>Keranjang Anda saat ini kosong. Silakan kembali ke halaman utama untuk memilih produk.</p>
+                    <a href="index.html">Kembali ke Lavender Store</a>
+                </div>
+
+                <div id="checkoutContent" style="display:none;">
+                    <div class="checkout-layout">
+                        <!-- Ringkasan pesanan -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-header">
+                                <h2 class="checkout-card-title">Ringkasan Pesanan</h2>
+                                <span class="checkout-tag">
+                                    <span id="orderItemCount">0</span> item
+                                </span>
+                            </div>
+                            <table class="order-summary-table">
+                                <thead>
+                                    <tr>
+                                        <th>Produk</th>
+                                        <th>Harga</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orderItems">
+                                    <!-- Diisi lewat JS -->
+                                </tbody>
+                            </table>
+                            <div class="order-summary-footer">
+                                <div class="order-row">
+                                    <span>Subtotal</span>
+                                    <span id="orderSubtotal">Rp 0</span>
+                                </div>
+                                <div class="order-row">
+                                    <span>Pengiriman file</span>
+                                    <span>Gratis (via email / Google Drive)</span>
+                                </div>
+                                <div class="order-row total">
+                                    <span>Total Pembayaran</span>
+                                    <span id="orderTotal">Rp 0</span>
+                                </div>
+                            </div>
+                            <p class="checkout-note">
+                                * Ini layanan jasa desain (digital). Hasil desain akan dikirim ke email pembeli atau via link Google Drive.
+                            </p>
+                        </div>
+
+                        <!-- Data pembeli -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-header">
+                                <h2 class="checkout-card-title">Data Pembeli</h2>
+                                <span class="checkout-tag">Langkah 1 dari 2</span>
+                            </div>
+                            <form id="buyerForm" class="checkout-form" novalidate>
+                                <div class="form-group">
+                                    <label for="buyerName" class="form-label">Nama lengkap <span>*</span></label>
+                                    <input type="text" id="buyerName" name="buyerName" class="form-input" required placeholder="Nama sesuai penerima">
+                                </div>
+                                <div class="form-group">
+                                    <label for="buyerPhone" class="form-label">Nomor telepon <span>*</span></label>
+                                    <input type="tel" id="buyerPhone" name="buyerPhone" class="form-input" required placeholder="08xxxxxxxxxx" pattern="^[0-9+ ]{8,20}$">
+                                    <p class="form-hint">Gunakan nomor yang aktif untuk keperluan konfirmasi.</p>
+                                </div>
+                                <div class="form-group">
+                                    <label for="buyerEmail" class="form-label">Alamat email <span>*</span></label>
+                                    <input type="email" id="buyerEmail" name="buyerEmail" class="form-input" required placeholder="nama@email.com">
+                                    <p class="form-hint">Hasil desain akan dikirim ke email ini atau via link Google Drive.</p>
+                                </div>
+
+                                <div class="checkout-actions">
+                                    <button type="submit" id="toPaymentBtn" class="btn btn-primary btn-block">
+                                        Lanjut ke Pembayaran
+                                    </button>
+                                    <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">
+                                        Batalkan &amp; Kembali ke Shop
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Pembayaran QRIS -->
+                    <div class="checkout-payment" id="paymentSection" style="display:none;">
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <div>
+                                    <h2 class="payment-title">Pembayaran via QRIS</h2>
+                                    <div class="payment-amount-label">Total yang harus dibayar</div>
+                                    <div class="payment-amount-value" id="paymentTotal">Rp 0</div>
+                                </div>
+                                <span class="status-badge status-badge--pending" id="paymentStatus">
+                                    <span class="status-badge-dot"></span>
+                                    Menunggu pembayaran
+                                </span>
+                            </div>
+
+                            <div class="payment-meta">
+                                <div class="payment-timer">
+                                    Waktu tersisa: <span id="paymentTimer">10:00</span>
+                                </div>
+                                <div class="order-meta">
+                                    Scan QR dengan e-wallet / mobile banking Anda.
+                                </div>
+                            </div>
+
+                            <div class="qris-wrapper">
+                                <div class="qris-frame">
+                                    <div class="qris-frame-inner">
+                                        <img src="https://via.placeholder.com/240x240.png?text=QRIS" alt="QRIS Payment" class="qris-image">
+                                    </div>
+                                </div>
+                                <p class="payment-instruction">
+                                    <strong>Instruksi:</strong> Buka aplikasi e-wallet atau mobile banking, pilih menu <strong>Scan QR</strong>,
+                                    arahkan kamera ke kode QR di atas, lalu selesaikan pembayaran sesuai nominal.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Upload bukti pembayaran -->
+                        <div class="payment-card">
+                            <h2 class="payment-title">Upload Bukti Pembayaran</h2>
+                            <div class="upload-area">
+                                <p class="upload-label">Bukti transfer / pembayaran (JPG, JPEG, PNG)</p>
+                                <div class="upload-control">
+                                    <input type="file" id="paymentProof" accept="image/jpeg,image/jpg,image/png">
+                                    <p class="upload-note">
+                                        File hanya disimpan sementara di browser (simulasi), tidak terkirim ke server manapun.
+                                    </p>
+                                </div>
+                                <img id="paymentPreview" class="payment-preview" alt="Preview bukti pembayaran">
+                                <div class="checkout-actions" style="margin-top:12px;">
+                                    <button type="button" id="submitProofBtn" class="btn btn-primary btn-block">
+                                        Kirim Bukti Pembayaran
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="payment-success" id="paymentSuccess" style="display:none;">
+                                <div class="payment-success-title">
+                                    <span class="payment-success-icon">✓</span>
+                                    <span>Pembayaran berhasil diverifikasi (simulasi)</span>
+                                </div>
+                                <p id="paymentSuccessText">
+                                    Terima kasih. Pembayaran Anda telah kami terima dan pesanan segera diproses.
+                                </p>
+                                <p class="payment-summary-small">
+                                    Ringkasan pesanan tetap dapat Anda lihat di atas. Keranjang belanja telah dikosongkan dari browser Anda.
+                                </p>
+                                <div class="checkout-actions" style="margin-top:12px;">
+                                    <a class="btn btn-primary btn-block" id="viewOrderBtn" href="pesanan.html">Lihat Pesanan Saya</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/checkout.js"></script>
+</body>
+</html>
+
